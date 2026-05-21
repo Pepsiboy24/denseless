@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Denseless - Quizzes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@600&amp;family=Roboto:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#e0d2ff",
+                        "background": "#fdf8ff",
+                        "surface-container-low": "#f7f2fa",
+                        "surface-bright": "#fdf8ff",
+                        "secondary-container": "#e0d4fd",
+                        "on-background": "#1c1b20",
+                        "surface": "#fdf8ff",
+                        "tertiary-fixed": "#ffdf93",
+                        "primary": "#4f388a",
+                        "surface-container": "#f1ecf4",
+                        "on-tertiary-container": "#503d00",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#cfbdff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-fixed-variant": "#4a4263",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#6750a4",
+                        "on-primary-fixed-variant": "#4e378a",
+                        "outline-variant": "#cbc4d2",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e9ddff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#635a7c",
+                        "inverse-surface": "#312f35",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "inverse-on-surface": "#f4eff7",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-primary-fixed": "#22005d",
+                        "on-surface": "#1c1b20",
+                        "outline": "#7a7582",
+                        "tertiary": "#765b00",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-secondary-fixed": "#1e1635",
+                        "secondary-fixed-dim": "#cdc0e8",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e8ddff",
+                        "secondary": "#63597c",
+                        "surface-tint": "#6750a4",
+                        "surface-dim": "#ddd8e0",
+                        "tertiary-container": "#c9a74d",
+                        "surface-container-highest": "#e6e1e9",
+                        "surface-container-high": "#ebe6ee",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e6e1e9",
+                        "on-surface-variant": "#494551"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "md": "24px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "margin": "40px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Nunito"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Roboto"],
+                        "body-md": ["Roboto"],
+                        "body-lg": ["Roboto"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600" }],
+                        "h2": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 bg-surface-container border-b border-outline-variant docked full-width top-0 z-40 fixed">
+<button class="text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-h3 text-h3 font-bold text-primary">Denseless</h1>
+<button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-200 rounded-full flex items-center justify-center overflow-hidden w-8 h-8">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjn1Eh8yfe2FxR9VCehanCYkgUXoe33neF5tSW_Vhr4Pa9Yq826-LMUdNUOO17c0aEe042qO_TXcLTCix-J-qXRDkTV_H3QkhzWtOC_wmE70mPr3bqbbPM4YRaaFWF64SWEcS6kZbMVS4ZLN2bxq2Luc9oCvKGkC5pCQHqGieqafZvFwOa2tFBisXdLT-BhDPSx7EU_SO6bxeJRe5B0jT2FlV5J4fPlvvr67V1xh_O_c7Z36sk-38ESwbqJ0cYNznL5UZ9hotecUml">
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[88px] pb-[104px] px-gutter overflow-y-auto">
+<!-- Header Section -->
+<div class="mb-lg">
+<h2 class="font-h1 text-h1 text-on-surface mb-xs">Quizzes</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select a topic to start practicing.</p>
+</div>
+<!-- Topic Selection Grid -->
+<div class="grid grid-cols-1 gap-sm">
+<!-- Card 1 -->
+<button class="w-full bg-surface border border-outline-variant rounded-xl p-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200 group shadow-sm">
+<div class="flex flex-col gap-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Software Engineering Intro</span>
+
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-primary-container">arrow_forward</span>
+</div>
+</button>
+<!-- Card 2 -->
+<button class="w-full bg-surface border border-outline-variant rounded-xl p-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200 group shadow-sm">
+<div class="flex flex-col gap-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Cognitive Neuroscience</span>
+
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-primary-container">arrow_forward</span>
+</div>
+</button>
+<!-- Card 3 -->
+<button class="w-full bg-surface border border-outline-variant rounded-xl p-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200 group shadow-sm">
+<div class="flex flex-col gap-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Linear Algebra</span>
+
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-primary-container">arrow_forward</span>
+</div>
+</button>
+<!-- Card 4 -->
+<button class="w-full bg-surface border border-outline-variant rounded-xl p-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200 group shadow-sm">
+<div class="flex flex-col gap-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">Data Structures</span>
+
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-primary-container">arrow_forward</span>
+</div>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-low border-t border-outline-variant docked z-50 md:hidden"><!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-highest rounded-full transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-highest rounded-full transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span class="font-label-caps text-label-caps">Library</span>
+</a>
+<!-- Workspace -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-highest rounded-full transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-label-caps text-label-caps">Workspace</span>
+</a>
+<!-- Quizzes (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-3 py-1 hover:bg-surface-container-highest transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">quiz</span>
+<span class="font-label-caps text-label-caps">Quizzes</span>
+</a>
+<!-- Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-highest rounded-full transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-label-caps text-label-caps">Analytics</span>
+</a></nav>
+
+
+
+
+</body></html>

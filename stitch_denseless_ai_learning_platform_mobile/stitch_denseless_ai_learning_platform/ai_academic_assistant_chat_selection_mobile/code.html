@@ -1,0 +1,223 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Denseless AI - Academic Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Roboto:wght@400;500&amp;family=Nunito:wght@600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdf93",
+                        "on-primary": "#ffffff",
+                        "surface": "#fdf8ff",
+                        "on-secondary-container": "#635a7c",
+                        "primary-container": "#6750a4",
+                        "surface-bright": "#fdf8ff",
+                        "surface-container": "#f1ecf4",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-primary-fixed": "#22005d",
+                        "secondary-container": "#e0d4fd",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-container-high": "#ebe6ee",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#cfbdff",
+                        "surface-container-highest": "#e6e1e9",
+                        "inverse-on-surface": "#f4eff7",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#c9a74d",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#4a4263",
+                        "surface-variant": "#e6e1e9",
+                        "on-surface-variant": "#494551",
+                        "secondary-fixed-dim": "#cdc0e8",
+                        "primary-fixed": "#e9ddff",
+                        "outline-variant": "#cbc4d2",
+                        "secondary-fixed": "#e8ddff",
+                        "surface-dim": "#ddd8e0",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#cfbdff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-container-low": "#f7f2fa",
+                        "on-secondary-fixed": "#1e1635",
+                        "outline": "#7a7582",
+                        "surface-tint": "#6750a4",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b20",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#4e378a",
+                        "tertiary": "#765b00",
+                        "on-surface": "#1c1b20",
+                        "secondary": "#63597c",
+                        "inverse-surface": "#312f35",
+                        "background": "#fdf8ff",
+                        "on-tertiary-container": "#503d00",
+                        "primary": "#4f388a",
+                        "tertiary-fixed-dim": "#e7c365"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin": "40px",
+                        "lg": "48px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "body-md": ["Roboto"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Nunito"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Roboto"],
+                        "body-sm": ["Roboto"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background border-b border-outline-variant flex justify-between items-center px-sm h-16">
+<div class="flex items-center gap-sm">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-h3 text-h3 font-bold text-primary">Denseless AI</h1>
+</div>
+<div class="flex items-center gap-xs">
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnC_zqJqHz6h5XymtNjcASeZvTFmVnpwLllNreRRg02F-EtU7Qm0Np1iIdQcYaPRb_YX8RbItZEaFltfzEU7PgNQxe94LHovRNB2hAeVvI-4KMMQk-EFi54APG8WUOKK86baWk2gcOBaPOyyYohhvadlCCI-OpPYJijX3nRwnpENG3bJQWkrSXjLiQCpgWeVuxe1BPaNyVaGOgdewhkrQ1SDF0M4hTOsVnFWwOQYEHqUJvV8hSK282XTYAEfKICPI8fKq520GZdNb4">
+</button>
+</div>
+</header>
+<main class="pt-16 pb-40 min-h-screen px-sm">
+<!-- Hero Visual Section -->
+<div class="mt-md mb-lg">
+
+</div>
+<!-- Recent Conversations Section -->
+<section class="mb-md">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest px-xs mb-sm">Recent Conversations</h2>
+<div class="flex flex-col gap-sm">
+<!-- Chat Card 1 -->
+<button class="w-full text-left group transition-all duration-200 active:scale-[0.98]">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm hover:border-primary hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Hebbian Theory Basics</h3>
+
+</div>
+
+<div class="flex gap-xs">
+
+
+</div>
+</div>
+</button>
+<!-- Chat Card 2 -->
+<button class="w-full text-left group transition-all duration-200 active:scale-[0.98]">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm hover:border-primary hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Neuroplasticity Examples</h3>
+
+</div>
+
+<div class="flex gap-xs">
+
+</div>
+</div>
+</button>
+<!-- Chat Card 3 -->
+<button class="w-full text-left group transition-all duration-200 active:scale-[0.98]">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm hover:border-primary hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Summary of Section 1</h3>
+
+</div>
+
+<div class="flex gap-xs">
+
+</div>
+</div>
+</button>
+<!-- Chat Card 4 -->
+<button class="w-full text-left group transition-all duration-200 active:scale-[0.98]">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm hover:border-primary hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Software Design Overview</h3>
+
+</div>
+
+<div class="flex gap-xs">
+
+</div>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- Floating Action & Hint Section -->
+<div class="fixed bottom-20 left-0 w-full px-sm py-md bg-gradient-to-t from-background via-background to-transparent z-40">
+<div class="flex flex-col items-center gap-sm max-w-md mx-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl flex items-center justify-center gap-sm shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">add_comment</span>
+<span class="font-h3 text-body-lg font-bold">+ New Chat</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Start a fresh academic consultation</p>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-xs pb-safe bg-surface border-t border-outline-variant shadow-sm"><a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-100 px-2 py-1" href="#"><span class="material-symbols-outlined">grid_view</span><span class="font-label-caps text-label-caps mt-1">Dashboard</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-100 px-2 py-1" href="#"><span class="material-symbols-outlined">menu_book</span><span class="font-label-caps text-label-caps mt-1">Library</span></a><a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-2 py-1 active:scale-90 transition-transform" href="#"><span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span><span class="font-label-caps text-label-caps mt-1">Workspace</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-100 px-2 py-1" href="#"><span class="material-symbols-outlined">quiz</span><span class="font-label-caps text-label-caps mt-1">Quizzes</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-100 px-2 py-1" href="#"><span class="material-symbols-outlined">analytics</span><span class="font-label-caps text-label-caps mt-1">Analytics</span></a></nav>
+<script>
+        // Simple micro-interaction for the list items
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.opacity = '0.7';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.opacity = '1';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,112 @@
+FILE STRUCTURE
+mass-report/
+├── config.py          # Configuration
+├── proxy_manager.py   # Proxy rotation
+├── scraper.py         # Scraping logic
+├── reporter.py        # Reporting logic
+└── main.py            # Entry point
+
+config.py
+CONFIG = {
+    'base_url': 'https://api.example.com/reports',
+    'headers': {'Authorization': 'Bearer YOUR_TOKEN'},
+    'proxies': ['proxy1:port', 'proxy2:port'],
+    'max_retries': 5,
+    'backoff_base': 1
+}
+
+proxy_manager.py
+import random
+import requests
+from config import CONFIG
+
+class ProxyManager:
+    def __init__(self):
+        self.proxies = CONFIG['proxies']
+        self.current = 0
+    
+    def get(self):
+        return self.proxies[self.current % len(self.proxies)]
+    
+    def rotate(self):
+        self.current += 1
+    
+    def request(self, method, url, **kwargs):
+        kwargs.setdefault('timeout', 30)
+        proxies = {"http": f"http://{self.get()}"}
+        return requests.request(method, url, proxies=proxies, **kwargs)
+
+scraper.py
+from proxy_manager import ProxyManager
+
+def scrape_data(urls):
+    pm = ProxyManager()
+    results = []
+    
+    for url in urls:
+        try:
+            resp = pm.request('GET', url)
+            results.append({
+                'url': url,
+                'data': resp.json(),
+                'success': True
+            })
+        except Exception as e:
+            results.append({
+                'url': url,
+                'error': str(e),
+                'success': False
+            })
+        finally:
+            pm.rotate()
+    
+    return results
+
+reporter.py
+import requests
+from config import CONFIG
+
+def send_report(data):
+    try:
+        resp = requests.post(
+            CONFIG['base_url'],
+            json=data,
+            headers=CONFIG['headers'],
+            timeout=30
+        )
+        return resp.status_code == 200
+    except Exception as e:
+        print(f"Error sending report: {str(e)}")
+        return False
+
+main.py
+import time
+import random
+from scraper import scrape_data
+from reporter import send_report
+
+def process_reports(urls):
+    # Scrape data
+    results = scrape_data(urls)
+    
+    # Send reports
+    for result in results:
+        if result['success']:
+            success = send_report(result['data'])
+            if not success:
+                # Log failure
+                pass
+        
+        # Random delay between requests
+        time.sleep(random.uniform(2, 5))
+
+if __name__ == "__main__":
+    urls = ['https://example.com/data/1', 'https://example.com/data/2']
+    process_reports(urls)
+
+running instructions:
+1. Install dependencies:
+        pip install requests
+2. Configure config.py with your API details
+3. Run:
+        python main.py

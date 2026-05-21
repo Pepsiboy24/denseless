@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Topic Detail Modal - Cellular Respiration</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'clarity-purple': '#6d56a3',
+            'clarity-purple-light': '#f5f3ff',
+            'clarity-red-light': '#fee2e2',
+            'clarity-red-text': '#b91c1c',
+            'clarity-gray-bg': '#f9fafb',
+            'clarity-text-main': '#374151',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Ensure modal covers the screen and centers content on mobile */
+    .modal-overlay {
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    /* Simple scrollbar styling for the table if it overflows */
+    .table-container {
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head>
+<body class="bg-gray-100 font-sans antialiased">
+<!-- BEGIN: Modal Backdrop -->
+<div class="fixed inset-0 modal-overlay flex items-center justify-center z-50 p-4" data-purpose="modal-container">
+<!-- BEGIN: Modal Content Card -->
+<main class="bg-white w-full max-w-md rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" data-purpose="topic-detail-modal">
+<!-- BEGIN: Modal Header -->
+<header class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-clarity-purple-light" data-purpose="modal-header">
+<h1 class="text-xl font-bold text-gray-800">Cellular Respiration</h1>
+<button aria-label="Close modal" class="text-gray-400 hover:text-gray-600 focus:outline-none" type="button">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</header>
+<!-- END: Modal Header -->
+<!-- BEGIN: Modal Body -->
+<div class="p-6 overflow-y-auto space-y-6" data-purpose="modal-body">
+<!-- BEGIN: Strong and Weak Areas Section -->
+<section data-purpose="performance-areas">
+<h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Strong and Weak Areas</h2>
+<!-- Weak Areas -->
+<div class="mb-4">
+<h3 class="text-sm font-bold text-clarity-red-text mb-2">Weak Areas</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-clarity-red-light text-clarity-red-text text-xs font-medium rounded-full">The Term Software Engineering</span>
+<span class="px-3 py-1 bg-clarity-red-light text-clarity-red-text text-xs font-medium rounded-full">The Term Engineering</span>
+<span class="px-3 py-1 bg-clarity-red-light text-clarity-red-text text-xs font-medium rounded-full">Computer Science VS Software Engineering</span>
+</div>
+</div>
+<!-- Strong Areas -->
+<div>
+<h3 class="text-sm font-bold text-clarity-purple mb-2">Strong Areas</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-clarity-purple text-white text-xs font-medium rounded-full">The Term Software</span>
+</div>
+</div>
+</section>
+<!-- END: Strong and Weak Areas Section -->
+<!-- BEGIN: Scores Section -->
+<section data-purpose="scores-table-section">
+<h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Comprehension &amp; Retention Scores</h2>
+<div class="overflow-hidden border border-gray-100 rounded-lg table-container">
+<table class="min-w-full divide-y divide-gray-100 text-sm">
+<thead class="bg-clarity-purple-light">
+<tr>
+<th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-tight" scope="col">Test</th>
+<th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-tight" scope="col">Type</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-tight" scope="col">Score</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-50">
+<!-- Comprehension Rows -->
+<tr>
+<td class="px-4 py-3 text-gray-700">Comprehension</td>
+<td class="px-4 py-3 text-gray-500">Pre</td>
+<td class="px-4 py-3 text-right font-bold text-gray-900">5/10</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-gray-700">Comprehension</td>
+<td class="px-4 py-3 text-gray-500">Post</td>
+<td class="px-4 py-3 text-right font-bold text-gray-900">7/10</td>
+</tr>
+<!-- Retention Rows -->
+<tr>
+<td class="px-4 py-3 text-gray-700">Retention</td>
+<td class="px-4 py-3 text-gray-500">1</td>
+<td class="px-4 py-3 text-right font-bold text-clarity-purple">7/10</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-gray-700">Retention</td>
+<td class="px-4 py-3 text-gray-500">2</td>
+<td class="px-4 py-3 text-right font-bold text-clarity-purple">10.0</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-gray-700">Retention</td>
+<td class="px-4 py-3 text-gray-500">3</td>
+<td class="px-4 py-3 text-right font-bold text-clarity-purple">7.0</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-gray-700">Retention</td>
+<td class="px-4 py-3 text-gray-500">4</td>
+<td class="px-4 py-3 text-right font-bold text-clarity-purple">10.0</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-gray-700">Retention</td>
+<td class="px-4 py-3 text-gray-500">5</td>
+<td class="px-4 py-3 text-right font-bold text-clarity-purple">8.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: Scores Section -->
+</div>
+<!-- END: Modal Body -->
+<!-- BEGIN: Modal Footer -->
+<footer class="p-6 border-t border-gray-100 flex justify-end" data-purpose="modal-footer">
+<button class="px-8 py-2 bg-clarity-purple text-white text-sm font-semibold rounded-lg shadow-sm hover:bg-opacity-90 active:scale-95 transition-all" type="button">
+          Dismiss
+        </button>
+</footer>
+<!-- END: Modal Footer -->
+</main>
+<!-- END: Modal Content Card -->
+</div>
+<!-- END: Modal Backdrop -->
+
+
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-between items-center px-4 py-2 z-40">
+  <button class="flex flex-col items-center gap-1 flex-1 text-gray-500 hover:text-primary">
+    <span class="material-symbols-outlined text-2xl">grid_view</span>
+    <span class="text-[10px] font-medium">Dashboard</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 flex-1 text-gray-500 hover:text-primary">
+    <span class="material-symbols-outlined text-2xl">menu_book</span>
+    <span class="text-[10px] font-medium">Library</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 flex-1 text-primary">
+    <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+    <span class="text-[10px] font-medium">AI Workspace</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 flex-1 text-gray-500 hover:text-primary">
+    <span class="material-symbols-outlined text-2xl">quiz</span>
+    <span class="text-[10px] font-medium">Quizzes</span>
+  </button>
+  <button class="flex flex-col items-center gap-1 flex-1 text-gray-500 hover:text-primary">
+    <span class="material-symbols-outlined text-2xl">analytics</span>
+    <span class="text-[10px] font-medium">Analytics</span>
+  </button>
+</nav></body></html>

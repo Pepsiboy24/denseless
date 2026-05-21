@@ -1,0 +1,186 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Denseless - AI Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Roboto:wght@400;500;700&amp;family=Nunito:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script class="" content="tailwind.config = {darkMode: &quot;class&quot;, theme: {extend: {colors: {primary: &quot;#6750A4&quot;, &quot;primary-container&quot;: &quot;#6750A4&quot;, &quot;on-primary&quot;: &quot;#ffffff&quot;, &quot;on-primary-container&quot;: &quot;#ffffff&quot;}, borderRadius: {DEFAULT: &quot;0.125rem&quot;, lg: &quot;0.25rem&quot;, xl: &quot;0.5rem&quot;, full: &quot;0.75rem&quot;}}}}" id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-surface-variant": "#494551", "tertiary-fixed-dim": "#e7c365", "error-container": "#ffdad6", "surface-container-high": "#ebe6ee", "on-primary-fixed": "#22005d", "on-tertiary-fixed": "#241a00", background: "#fdf8ff", "on-error-container": "#93000a", "secondary-container": "#e0d4fd", "primary-fixed": "#e9ddff", "secondary-fixed-dim": "#cdc0e8", "inverse-on-surface": "#f4eff7", "surface-variant": "#e6e1e9", "surface-container": "#f1ecf4", tertiary: "#765b00", "surface-container-lowest": "#ffffff", "surface-tint": "#6750a4", "primary-fixed-dim": "#cfbdff", "outline-variant": "#cbc4d2", primary: "#4f388a", "tertiary-fixed": "#ffdf93", "on-secondary-fixed-variant": "#4a4263", "on-background": "#1c1b20", "surface-dim": "#ddd8e0", "on-primary-container": "#e0d2ff", surface: "#fdf8ff", "surface-container-low": "#f7f2fa", "on-tertiary-fixed-variant": "#594400", outline: "#7a7582", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "tertiary-container": "#c9a74d", "secondary-fixed": "#e8ddff", "on-tertiary-container": "#503d00", error: "#ba1a1a", "primary-container": "#6750a4", "on-error": "#ffffff", "on-secondary-container": "#635a7c", "inverse-surface": "#312f35", secondary: "#63597c", "inverse-primary": "#cfbdff", "on-primary-fixed-variant": "#4e378a", "surface-bright": "#fdf8ff", "on-secondary-fixed": "#1e1635", "surface-container-highest": "#e6e1e9", "on-surface": "#1c1b20", "on-primary": "#ffffff"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {xl: "80px", base: "4px", margin: "40px", md: "24px", sm: "16px", gutter: "24px", xs: "8px", lg: "48px"}, fontFamily: {"body-lg": ["Roboto"], h2: ["Inter"], "body-md": ["Roboto"], h1: ["Inter"], "body-sm": ["Roboto"], "label-caps": ["Nunito"], h3: ["Inter"]}, fontSize: {"label-caps": ["12px", {lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "1.6", letterSpacing: "0", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "1.6", letterSpacing: "0", fontWeight: "400"}], h3: ["24px", {lineHeight: "1.4", letterSpacing: "0", fontWeight: "600"}], h1: ["40px", {lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700"}], h2: ["32px", {lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "1.5", letterSpacing: "0", fontWeight: "400"}]}}}};</script>
+<style>
+    nav.collapsed {
+        width: 72px !important;
+    }
+    nav.collapsed .nav-label-content,
+    nav.collapsed .flex-col span:not(.material-symbols-outlined),
+    nav.collapsed .px-md.mb-sm button span:not(.material-symbols-outlined),
+    nav.collapsed .font-label-caps {
+        display: none !important;
+    }
+    nav.collapsed .px-md {
+        padding-left: 12px;
+        padding-right: 12px;
+        justify-content: center;
+    }
+    nav.collapsed .px-xs {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    nav.collapsed a {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    nav.collapsed button {
+        width: 40px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    nav.collapsed #nav-toggle {
+        transform: rotate(180deg);
+    }
+    nav.collapsed .px-md.mb-md .flex.items-center.gap-xs {
+        flex-direction: column;
+        gap: 16px;
+    }
+</style></head>
+<body class="bg-background text-on-background h-screen w-full flex overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<nav class="hidden md:flex flex-col h-screen left-0 w-64 py-md gap-sm bg-surface-container-low border-r border-outline-variant shrink-0 z-50">
+<div class="px-md mb-md">
+<div class="flex items-center gap-xs flex-row-reverse justify-between"><button class="p-1 hover:bg-surface-container rounded-full text-on-surface-variant transition-transform" id="nav-toggle" onclick="document.querySelector('nav').classList.toggle('collapsed')"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<span class="material-symbols-outlined text-primary text-[32px] transition-colors" style="color: rgb(103, 80, 164);">auto_stories</span>
+<div class="flex flex-col">
+<span class="font-h3 text-h3 font-semibold text-primary nav-label-content transition-colors" style="color: rgb(103, 80, 164);">Denseless</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant nav-label-content">Academic Assistant</span>
+</div>
+</div>
+</div>
+<div class="px-md mb-sm">
+<button class="w-full bg-primary text-on-primary py-xs px-sm rounded-full font-label-caps text-label-caps flex items-center justify-center gap-xs hover:opacity-90 transition-opacity nav-label-content transition-colors" style="background-color: rgb(103, 80, 164);">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                Upload PDF
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-base px-xs overflow-y-auto">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps nav-label-content">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-caps text-label-caps nav-label-content">Library</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-primary font-bold border-l-4 border-primary bg-surface-container-high transition-all scale-95 origin-left transition-colors" href="#" style="color: rgb(103, 80, 164);">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span>
+<span class="font-label-caps text-label-caps nav-label-content">AI Workspace</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-caps text-label-caps nav-label-content">Quizzes</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-caps text-label-caps nav-label-content">Analytics</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-base px-xs border-t border-outline-variant pt-sm">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps nav-label-content">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps nav-label-content">Help</span>
+</a><a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#"><span class="material-symbols-outlined">logout</span><span class="font-label-caps text-label-caps nav-text nav-label-content">Logout</span></a>
+</div>
+</nav>
+<div class="flex-1 flex flex-col min-w-0 h-full">
+<header class="flex justify-between items-center px-md h-16 w-full bg-surface border-b border-outline-variant shrink-0 z-40">
+<div class="flex items-center bg-surface-container-low rounded-full px-sm py-[6px] border border-outline-variant focus-within:border-primary w-64 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-xs">search</span>
+<input class="bg-transparent border-none outline-none font-body-sm text-body-sm text-on-surface w-full placeholder:text-on-surface-variant" placeholder="Search workspace..." type="text">
+</div>
+<div class="flex items-center gap-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant px-sm py-base bg-surface-container rounded-full">1,240 Tokens Remaining</span>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high p-base rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="Student avatar" class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high p-base rounded-full">
+<span class="material-symbols-outlined text-[32px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 p-gutter grid grid-cols-12 gap-gutter overflow-hidden bg-background">
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+<div class="flex justify-between items-center px-md min-h-[56px] border-b border-outline-variant shrink-0" style="background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(203, 196, 210);"><div class="flex h-full">
+<button class="px-6 h-full flex items-center font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+        Original PDF
+    </button>
+<button class="px-6 h-full flex items-center font-body-sm text-body-sm font-semibold text-primary border-b-[3px] border-primary bg-transparent transition-colors" style="color: rgb(103, 80, 164); border-color: rgb(103, 80, 164);">
+        Condensed Note</button>
+</div>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg font-label-caps text-label-caps flex items-center gap-xs hover:opacity-90 transition-opacity shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-colors" style="background-color: rgb(103, 80, 164);">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+    Start Quiz
+</button></div>
+<div class="flex-1 overflow-y-auto p-lg bg-surface-container-lowest">
+<div class="max-w-3xl mx-auto space-y-md"><h1 class="font-h1 text-h1 text-on-background mb-sm">Software Engineering Intro</h1><div class="text-on-surface-variant font-body-sm text-body-sm mb-lg"><p class="">Condensed Study Notes</p><p class="">Generated: 2026-05-07 06:51 UTC</p></div><h2 class="font-h2 text-h2 text-on-background mt-lg mb-sm border-b border-outline-variant pb-xs">Course Contents</h2><p class="font-body-lg text-body-lg text-on-background mb-md">This course will cover several key areas related to software development.</p><div class="space-y-md"><div><p class="font-body-lg text-body-lg text-on-background mb-sm"><strong class="font-semibold text-on-background">Software Design:</strong> This involves understanding how to structure software effectively.</p><ul class="list-disc list-inside space-y-xs font-body-md text-body-md text-on-surface-variant ml-sm"><li class=""><strong class="font-semibold text-on-background">Software architecture:</strong> The fundamental organization of a software system.</li><li class=""><strong class="font-semibold text-on-background">Design patterns:</strong> Reusable solutions to common software design problems.</li><li class=""><strong class="font-semibold text-on-background">OO analysis &amp; Design (Object-Oriented analysis and Design):</strong> A method of understanding and designing systems by modeling them as a collection of interacting objects.</li><li class=""><strong class="font-semibold text-on-background">Design for re-use:</strong> Creating software components that can be used in multiple projects.</li></ul></div><div><p class="font-body-lg text-body-lg text-on-background mb-sm"><strong class="font-semibold text-on-background">Using APIs (Application Programming Interfaces):</strong> This focuses on how to interact with existing software components.</p><ul class="list-disc list-inside space-y-xs font-body-md text-body-md text-on-surface-variant ml-sm"><li class=""><strong class="font-semibold text-on-background">API programming:</strong> Writing code that uses APIs to leverage functionality from other software.</li><li class=""><strong class="font-semibold text-on-background">Class browsers and Related tools:</strong> Tools that help developers explore and understand the structure of code, particularly classes.</li><li class=""><strong class="font-semibold text-on-background">Component-based computing:</strong> Building software by assembling independent, interchangeable components.</li></ul></div></div><h2 class="font-h2 text-h2 text-on-background mt-lg mb-sm border-b border-outline-variant pb-xs">The Term Software</h2><div class="space-y-sm font-body-lg text-body-lg text-on-background leading-relaxed"><p class="">Software refers to the set of instructions that tell a computer how to take inputs and transform them into the desired outputs, fulfilling specific functions and performance expectations set by the user.</p><p class="">It also encompasses the accompanying documentation, like a software manual, which aids users in understanding how the software system works.</p></div></div>
+</div>
+</section>
+<aside class="hidden lg:flex col-span-4 bg-surface-container-low border border-outline-variant rounded-xl flex-col overflow-hidden">
+<div class="px-md min-h-[56px] border-b border-outline-variant flex items-center gap-sm bg-surface shrink-0">
+<span class="material-symbols-outlined text-primary transition-colors" style="color: rgb(103, 80, 164);">robot_2</span>
+<h3 class="font-h3 text-h3 text-on-background">AI Academic Assistant</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-md flex flex-col gap-md bg-surface-container-low"><div class="flex flex-col gap-sm">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Recent Conversations</h4>
+<div class="flex flex-col gap-xs">
+<button class="flex flex-col items-start p-sm rounded-xl hover:bg-surface-container-high transition-colors text-left border border-transparent hover:border-outline-variant">
+<span class="font-body-md font-semibold text-on-surface">Hebbian Theory Basics</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">2 hours ago</span>
+</button>
+<button class="flex flex-col items-start p-sm rounded-xl hover:bg-surface-container-high transition-colors text-left border border-transparent hover:border-outline-variant">
+<span class="font-body-md font-semibold text-on-surface">Neuroplasticity Examples</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">5 hours ago</span>
+</button>
+<button class="flex flex-col items-start p-sm rounded-xl hover:bg-surface-container-high transition-colors text-left border border-transparent hover:border-outline-variant">
+<span class="font-body-md font-semibold text-on-surface">Summary of Section 1</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Yesterday</span>
+</button>
+<button class="flex flex-col items-start p-sm rounded-xl hover:bg-surface-container-high transition-colors text-left border border-transparent hover:border-outline-variant">
+<span class="font-body-md font-semibold text-on-surface">Software Design Overview</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">2 days ago</span>
+</button>
+</div>
+</div></div>
+<div class="p-sm border-t border-outline-variant bg-surface shrink-0"><button class="w-full bg-primary text-on-primary py-sm px-md rounded-full font-label-caps text-label-caps flex items-center justify-center gap-xs hover:opacity-90 transition-opacity shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-colors" style="background-color: rgb(103, 80, 164);">
+<span class="material-symbols-outlined">add_comment</span>
+    + New Chat
+</button>
+<div class="mt-sm text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Start a fresh academic consultation</span>
+</div></div>
+</aside>
+</main>
+</div>
+
+
+</body></html>

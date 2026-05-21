@@ -1,0 +1,317 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Denseless - Course &amp; Topic Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Roboto:wght@400;500;700&amp;family=Nunito:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-surface-variant": "#494551", "tertiary-fixed-dim": "#e7c365", "error-container": "#ffdad6", "surface-container-high": "#ebe6ee", "on-primary-fixed": "#22005d", "on-tertiary-fixed": "#241a00", background: "#fdf8ff", "on-error-container": "#93000a", "secondary-container": "#e0d4fd", "primary-fixed": "#e9ddff", "secondary-fixed-dim": "#cdc0e8", "inverse-on-surface": "#f4eff7", "surface-variant": "#e6e1e9", "surface-container": "#f1ecf4", tertiary: "#765b00", "surface-container-lowest": "#ffffff", "surface-tint": "#6750a4", "primary-fixed-dim": "#cfbdff", "outline-variant": "#cbc4d2", primary: "#4f388a", "tertiary-fixed": "#ffdf93", "on-secondary-fixed-variant": "#4a4263", "on-background": "#1c1b20", "surface-dim": "#ddd8e0", "on-primary-container": "#e0d2ff", surface: "#fdf8ff", "surface-container-low": "#f7f2fa", "on-tertiary-fixed-variant": "#594400", outline: "#7a7582", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "tertiary-container": "#c9a74d", "secondary-fixed": "#e8ddff", "on-tertiary-container": "#503d00", error: "#ba1a1a", "primary-container": "#6750a4", "on-error": "#ffffff", "on-secondary-container": "#635a7c", "inverse-surface": "#312f35", secondary: "#63597c", "inverse-primary": "#cfbdff", "on-primary-fixed-variant": "#4e378a", "surface-bright": "#fdf8ff", "on-secondary-fixed": "#1e1635", "surface-container-highest": "#e6e1e9", "on-surface": "#1c1b20", "on-primary": "#ffffff"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {xl: "80px", base: "4px", margin: "40px", md: "24px", sm: "16px", gutter: "24px", xs: "8px", lg: "48px"}, fontFamily: {"body-lg": ["Roboto"], h2: ["Inter"], "body-md": ["Roboto"], h1: ["Inter"], "body-sm": ["Roboto"], "label-caps": ["Nunito"], h3: ["Inter"]}, fontSize: {"label-caps": ["12px", {lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "1.6", letterSpacing: "0", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "1.6", letterSpacing: "0", fontWeight: "400"}], h3: ["24px", {lineHeight: "1.4", letterSpacing: "0", fontWeight: "600"}], h1: ["40px", {lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700"}], h2: ["32px", {lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "1.5", letterSpacing: "0", fontWeight: "400"}]}}}};</script>
+<style class="">
+    nav.collapsed {
+        width: 72px !important;
+    }
+    nav.collapsed .nav-label-content,
+    nav.collapsed .flex-col span:not(.material-symbols-outlined),
+    nav.collapsed .px-md.mb-sm button span:not(.material-symbols-outlined),
+    nav.collapsed .font-label-caps {
+        display: none !important;
+    }
+    nav.collapsed .px-md {
+        padding-left: 12px;
+        padding-right: 12px;
+        justify-content: center;
+    }
+    nav.collapsed .px-xs {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    nav.collapsed a {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    nav.collapsed button {
+        width: 40px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    nav.collapsed #nav-toggle {
+        transform: rotate(180deg);
+    }
+    nav.collapsed .px-md.mb-md .flex.items-center.gap-xs {
+        flex-direction: column;
+        gap: 16px;
+    }
+</style><style>
+nav.collapsed {
+  width: 72px !important;
+}
+nav.collapsed .nav-text {
+  display: none !important;
+}
+nav.collapsed .px-md {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+nav.collapsed button.mx-md {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+nav.collapsed ul {
+  align-items: center !important;
+}
+</style></head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- TopAppBar for Mobile -->
+<header class="md:hidden bg-surface flex justify-between items-center px-md h-16 w-full border-b border-outline-variant docked full-width top-0 z-40">
+<div class="font-h2 text-h2 font-bold text-primary">Denseless</div>
+<div class="flex items-center gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline-block">1,240 Tokens Remaining</span>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-xs rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-xs rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar for Desktop -->
+<nav class="hidden md:flex flex-col h-screen left-0 w-64 py-md gap-sm bg-surface-container-low border-r border-outline-variant shrink-0 z-50">
+<div class="px-md mb-md">
+<div class="flex items-center gap-xs flex-row-reverse justify-between"><button class="p-1 hover:bg-surface-container rounded-full text-on-surface-variant transition-transform" id="nav-toggle" onclick="document.querySelector('nav').classList.toggle('collapsed')"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: &quot;FILL&quot; 1;">auto_stories</span>
+<div class="flex flex-col">
+<span class="font-h3 text-h3 font-semibold text-primary nav-label-content">Denseless</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant nav-label-content">Academic Assistant</span>
+</div>
+</div>
+</div>
+<div class="px-md mb-sm">
+<button class="w-full bg-primary text-on-primary py-xs px-sm rounded-full font-label-caps text-label-caps flex items-center justify-center gap-xs hover:opacity-90 transition-opacity nav-label-content">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                Upload PDF
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-base px-xs overflow-y-auto">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps nav-label-content">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg transition-all text-primary font-bold border-l-4 border-primary bg-surface-container-high scale-95 origin-left" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-caps text-label-caps nav-label-content">Library</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span>
+<span class="font-label-caps text-label-caps nav-label-content">AI Workspace</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-caps text-label-caps nav-label-content">Quizzes</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-caps text-label-caps nav-label-content">Analytics</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-base px-xs border-t border-outline-variant pt-sm">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps nav-label-content">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps nav-label-content">Help</span>
+</a><a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#"><span class="material-symbols-outlined">logout</span><span class="font-label-caps text-label-caps nav-text nav-label-content">Logout</span></a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col md:flex-row bg-background overflow-hidden h-[calc(100vh-64px)] md:h-screen">
+<!-- Course Selection Panel -->
+<section class="w-full md:w-1/3 lg:w-1/4 border-r border-outline-variant flex flex-col bg-surface-container-lowest h-full z-20">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-h3 text-h3 text-on-background">Courses</h2>
+<button class="text-primary hover:bg-primary-fixed p-xs rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="p-md pb-xs">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pr-sm py-xs font-body-sm text-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:bg-surface-container pl-10" placeholder="Search courses..." type="text">
+</div>
+</div>
+<div class="flex-grow overflow-y-auto px-xs py-sm flex flex-col gap-xs custom-scrollbar">
+<!-- Active Course Item -->
+<button class="w-full flex items-center justify-between p-sm rounded-lg bg-primary-fixed text-left transition-colors border border-primary-fixed-dim">
+<div class="flex items-center">
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-background">Computer Science 101</h3>
+<span class="font-body-sm text-body-sm text-primary">12 Topics</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</button>
+<!-- Inactive Course Items -->
+<button class="w-full flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low text-left transition-colors border border-transparent">
+<div class="flex items-center">
+<div>
+<h3 class="font-body-md text-body-md text-on-background">Software Engineering</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">8 Topics</span>
+</div>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low text-left transition-colors border border-transparent">
+<div class="flex items-center">
+<div>
+<h3 class="font-body-md text-body-md text-on-background">Linear Algebra</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">15 Topics</span>
+</div>
+</div>
+</button>
+</div>
+</section>
+<!-- Topic Library Detail -->
+<section class="flex-grow flex flex-col h-full bg-background overflow-hidden">
+<!-- Context Header -->
+<header class="p-md md:p-lg border-b border-outline-variant bg-surface-container-lowest shrink-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-sm">
+<div>
+<div class="flex items-center gap-xs font-label-caps text-label-caps text-on-surface-variant mb-xs">
+<span class="">Library</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Computer Science 101</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-background">Topics</h1>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="flex-grow md:flex-grow-0 bg-primary text-on-primary font-body-sm text-body-sm py-xs px-md rounded-lg flex items-center justify-center gap-xs hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined">upload_file</span>
+                        Upload Materials
+                    </button>
+<button class="bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm py-xs px-sm rounded-lg flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</header>
+<!-- Topic Grid Canvas -->
+<div class="flex-grow overflow-y-auto p-md md:p-lg"><div class="flex flex-col gap-md">
+<!-- Tab Navigation -->
+<div class="flex border-b border-outline-variant mb-md">
+<button class="px-md py-sm font-label-caps text-label-caps text-primary border-b-2 border-primary transition-colors">All</button>
+<button class="px-md py-sm font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">Strong</button>
+<button class="px-md py-sm font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">Weak</button>
+</div>
+<!-- Vertical Topic List -->
+<div class="flex flex-col gap-sm">
+<!-- Card 1 -->
+<div class="flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant rounded-xl hover:shadow-sm transition-shadow group cursor-pointer">
+<div class="flex items-center gap-md">
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-background">Memory Hierarchy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cache levels, RAM, and storage optimization concepts.</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-label-caps text-label-caps">Notes Ready</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant rounded-xl hover:shadow-sm transition-shadow group cursor-pointer">
+<div class="flex items-center gap-md">
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-background">CPU Architecture</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ALU, Control Unit, Registers, and basic instruction cycles.</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-label-caps text-label-caps">AI Notes</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant rounded-xl hover:shadow-sm transition-shadow group cursor-pointer">
+<div class="flex items-center gap-md">
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-background">Data Representation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Binary, Hexadecimal, and Floating point formats.</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span><button class="text-primary font-label-caps text-label-caps hover:underline">Generate Notes</button></div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Create New Topic Bottom -->
+<button class="mt-sm flex items-center justify-center gap-xs p-md border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">add_circle</span>
+<span class="font-body-md text-body-md font-medium">Create New Topic</span>
+</button>
+</div>
+</div></div>
+</section>
+</main>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: var(--color-outline-variant, #cbc4d2);
+            border-radius: 20px;
+        }
+        .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+            background-color: var(--color-outline, #7a7582);
+        }
+    </style>
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm" id="create-topic-modal">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl shadow-xl overflow-hidden mx-4 animate-in fade-in zoom-in duration-300">
+<div class="p-md flex flex-col gap-md">
+<!-- Header -->
+<div class="flex justify-between items-center">
+<h2 class="font-h3 text-h3 text-on-background">Create New Topic</h2>
+<button class="p-1 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors" onclick="document.getElementById('create-topic-modal').remove()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Form Content -->
+<div class="flex flex-col gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Topic Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-sm py-xs font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-[#187AE7] focus:outline-none transition-shadow" placeholder="e.g., Introduction to Algorithms" type="text">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Upload Materials (PDF)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-xs hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary text-[40px] group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Drag &amp; drop your PDF here or <span class="text-[#187AE7] font-semibold">browse</span></p>
+</div>
+<p class="text-[12px] text-error font-medium">Maximum 40 pages per PDF</p>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-end gap-sm mt-md">
+<button class="px-md py-xs font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" onclick="document.getElementById('create-topic-modal').remove()">
+          Cancel
+        </button>
+<button class="px-md py-xs font-label-caps text-label-caps text-white rounded-lg hover:opacity-90 transition-opacity shadow-sm bg-[#6750A4]">
+          Create Topic
+        </button>
+</div>
+</div>
+</div>
+</div>
+
+
+
+</body></html>
