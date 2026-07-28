@@ -388,14 +388,6 @@
               Condensed Note
             </button>
           </div>
-          <div class="flex items-center">
-            <button
-              class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-caps text-label-caps font-bold flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
-              <span class="material-symbols-outlined text-[20px]"
-                style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;">play_arrow</span>
-              Start Quiz
-            </button>
-          </div>
         </div>
         <!-- Content -->
         <div id="content-original" class="flex-1 overflow-y-auto p-lg bg-surface-container-lowest">
@@ -492,7 +484,11 @@
             <span class="material-symbols-outlined text-primary">smart_toy</span>
             <h2 class="font-h3 text-h3 font-semibold text-on-surface">AI Academic Assistant</h2>
           </div>
+          <button id="new-chat-btn" type="button" class="ml-auto text-primary p-xs rounded-lg hover:bg-primary-fixed transition-colors" aria-label="Create new chat">
+            <span class="material-symbols-outlined">add_comment</span>
+          </button>
         </div>
+        <div id="chat-list-container" class="max-h-36 overflow-y-auto p-xs border-b border-outline-variant bg-surface"></div>
         <!-- Chat Messages Container - rendered by renderWorkspace() -->
         <div id="chat-messages-container"
           class="flex-1 overflow-y-auto p-md flex flex-col gap-md bg-surface-container-low">
@@ -524,30 +520,59 @@
             </div>
           </div>
         </div>
-        <div class="p-sm border-t border-outline-variant bg-surface shrink-0">
+        <form id="desktop-ai-assistant-form" class="p-sm border-t border-outline-variant bg-surface shrink-0">
           <div class="flex flex-col gap-xs">
             <div class="flex items-center gap-xs bg-surface-container rounded-lg border border-outline-variant p-1">
-              <input
+              <input id="desktop-ai-assistant-input"
                 class="flex-1 bg-transparent border-none outline-none font-body-sm px-sm py-xs text-on-surface placeholder:text-on-surface-variant"
                 placeholder="Ask a question based on the document" type="text">
-              <button class="bg-primary text-on-primary p-xs rounded-lg hover:opacity-90 transition-opacity">
+              <button type="submit" aria-label="Send question" class="bg-primary text-on-primary p-xs rounded-lg hover:opacity-90 transition-opacity">
                 <span class="material-symbols-outlined text-[20px]">send</span>
               </button>
             </div>
-            <p
+          <p
               class="font-label-caps text-[10px] text-on-surface-variant opacity-70 text-center uppercase tracking-wider">
               Strictly answers from uploaded document</p>
           </div>
-        </div>
+        </form>
       </aside>
     </div>
 
     <!-- Mobile FAB for AI Assistant -->
-    <button
+    <button id="mobile-ai-assistant-btn" aria-controls="mobile-ai-assistant-modal" aria-expanded="false"
       class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-[55] active:scale-90 transition-transform hover:bg-primary-container">
       <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
     </button>
   </main>
+
+  <!-- Mobile AI Assistant Modal -->
+  <div id="mobile-ai-assistant-modal" class="lg:hidden fixed inset-0 z-[100] hidden items-end bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="mobile-ai-assistant-title">
+    <div class="w-full max-h-[85dvh] rounded-t-xl bg-surface-container-lowest shadow-xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-md py-sm border-b border-outline-variant shrink-0">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary">smart_toy</span>
+          <h2 id="mobile-ai-assistant-title" class="font-h3 text-h3 font-semibold text-on-surface">AI Academic Assistant</h2>
+        </div>
+        <button id="close-mobile-ai-assistant-btn" type="button" aria-label="Close AI assistant" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-xs border-b border-outline-variant bg-surface">
+        <button id="mobile-new-chat-btn" type="button" class="w-full py-xs rounded-lg text-primary font-label-caps text-label-caps hover:bg-primary-fixed transition-colors">+ New Chat</button>
+        <div id="mobile-chat-list-container" class="max-h-24 overflow-y-auto"></div>
+      </div>
+      <div id="mobile-chat-messages-container" class="flex-1 overflow-y-auto p-md bg-surface-container-low"></div>
+      <form id="mobile-ai-assistant-form" class="p-sm border-t border-outline-variant bg-surface shrink-0">
+        <label for="mobile-ai-assistant-input" class="sr-only">Ask a question based on the document</label>
+        <div class="flex items-center gap-xs bg-surface-container rounded-lg border border-outline-variant p-1">
+          <input id="mobile-ai-assistant-input" class="flex-1 min-w-0 bg-transparent border-none outline-none font-body-sm px-sm py-xs text-on-surface placeholder:text-on-surface-variant" placeholder="Ask a question based on the document" type="text">
+          <button type="submit" aria-label="Send question" class="bg-primary text-on-primary p-xs rounded-lg hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[20px]">send</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
@@ -631,10 +656,29 @@
         headerBadge.textContent = `${formatNumber(userProfile.tokens.remaining)} Tokens Remaining`;
       }
 
-      // --- Chat Messages ---
-      // TODO: HOOK ENDPOINT HERE — replace AppState.chatConversations with fetched thread data
-      const chatContainer = document.getElementById('chat-messages-container');
-      if (chatContainer && activeThread) {
+      // --- Conversation list and message history ---
+      ['chat-list-container', 'mobile-chat-list-container'].forEach(listId => {
+        const chatList = document.getElementById(listId);
+        if (!chatList) return;
+
+        chatList.innerHTML = '';
+        chatConversations.forEach((conversation, index) => {
+          const button = document.createElement('button');
+          const isActive = index === activeThreadIndex;
+          button.type = 'button';
+          button.className = `w-full text-left px-sm py-xs rounded-lg font-body-sm transition-colors ${isActive ? 'bg-primary-fixed text-on-primary-fixed font-semibold' : 'text-on-surface hover:bg-surface-container'}`;
+          button.textContent = conversation.title;
+          button.addEventListener('click', () => {
+            AppState.activeThreadIndex = index;
+            renderWorkspace();
+          });
+          chatList.appendChild(button);
+        });
+      });
+
+      ['chat-messages-container', 'mobile-chat-messages-container'].forEach(containerId => {
+        const chatContainer = document.getElementById(containerId);
+        if (!chatContainer || !activeThread) return;
         const inner = document.createElement('div');
         inner.className = 'flex flex-col gap-md';
 
@@ -660,7 +704,40 @@
 
         chatContainer.innerHTML = '';
         chatContainer.appendChild(inner);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      });
+    }
+
+    function createNewChat() {
+      AppState.chatConversations.unshift({
+        id: `thread_${Date.now()}`,
+        title: 'New academic consultation',
+        lastMessage: '',
+        timestamp: 'Just now',
+        activeDocument: 'Software Engineering Fundamentals.pdf',
+        messages: [{ role: 'ai', text: 'Hi! What would you like to understand from this document?' }],
+      });
+      AppState.activeThreadIndex = 0;
+      renderWorkspace();
+    }
+
+    function sendChatMessage(input) {
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      const activeThread = AppState.chatConversations[AppState.activeThreadIndex];
+      activeThread.messages.push({ role: 'user', text: prompt });
+      activeThread.lastMessage = prompt;
+      activeThread.timestamp = 'Just now';
+      if (activeThread.title === 'New academic consultation') {
+        activeThread.title = prompt.length > 38 ? `${prompt.slice(0, 38)}…` : prompt;
       }
+      activeThread.messages.push({
+        role: 'ai',
+        text: `Based on the current document, ${prompt.toLowerCase().replace(/[.?!]+$/, '')} relates to the key software engineering concepts shown in the study notes. I can break it down further or give an example.`,
+      });
+      input.value = '';
+      renderWorkspace();
     }
 
     // =========================================================================
@@ -726,6 +803,55 @@
       mobileMenuTrigger.addEventListener('click', openMobileDrawer);
       mobileDrawerClose.addEventListener('click', closeMobileDrawer);
       mobileDrawerOverlay.addEventListener('click', closeMobileDrawer);
+
+      // Mobile AI Assistant modal
+      const mobileAiAssistantBtn = document.getElementById('mobile-ai-assistant-btn');
+      const mobileAiAssistantModal = document.getElementById('mobile-ai-assistant-modal');
+      const closeMobileAiAssistantBtn = document.getElementById('close-mobile-ai-assistant-btn');
+      const mobileAiAssistantInput = document.getElementById('mobile-ai-assistant-input');
+
+      function openMobileAiAssistant() {
+        mobileAiAssistantModal.classList.remove('hidden');
+        mobileAiAssistantModal.classList.add('flex');
+        mobileAiAssistantBtn.setAttribute('aria-expanded', 'true');
+        mobileAiAssistantInput.focus();
+      }
+
+      function closeMobileAiAssistant() {
+        mobileAiAssistantModal.classList.add('hidden');
+        mobileAiAssistantModal.classList.remove('flex');
+        mobileAiAssistantBtn.setAttribute('aria-expanded', 'false');
+        mobileAiAssistantBtn.focus();
+      }
+
+      mobileAiAssistantBtn.addEventListener('click', openMobileAiAssistant);
+      closeMobileAiAssistantBtn.addEventListener('click', closeMobileAiAssistant);
+      mobileAiAssistantModal.addEventListener('click', (event) => {
+        if (event.target === mobileAiAssistantModal) closeMobileAiAssistant();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !mobileAiAssistantModal.classList.contains('hidden')) {
+          closeMobileAiAssistant();
+        }
+      });
+
+      // Conversation selection, creation, and prompt submission
+      const newChatBtn = document.getElementById('new-chat-btn');
+      const mobileNewChatBtn = document.getElementById('mobile-new-chat-btn');
+      const desktopChatForm = document.getElementById('desktop-ai-assistant-form');
+      const mobileChatForm = document.getElementById('mobile-ai-assistant-form');
+      const desktopChatInput = document.getElementById('desktop-ai-assistant-input');
+
+      newChatBtn.addEventListener('click', createNewChat);
+      mobileNewChatBtn.addEventListener('click', createNewChat);
+      desktopChatForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        sendChatMessage(desktopChatInput);
+      });
+      mobileChatForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        sendChatMessage(mobileAiAssistantInput);
+      });
     });
   </script>
 </body>

@@ -370,13 +370,17 @@
             </div>
             <h1 class="font-h1 text-h1 text-on-background">Topics</h1>
           </div>
-          <div class="flex gap-sm w-full md:w-auto">
+          <div class="flex flex-col sm:flex-row gap-sm w-full md:w-auto">
+            <div class="flex items-center gap-xs bg-surface-container-low border border-outline-variant rounded-lg px-sm py-xs">
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px]">filter_list</span>
+              <label for="course-filter" class="sr-only">Filter topics by course</label>
+              <select id="course-filter" class="min-w-0 flex-1 bg-transparent font-body-sm text-body-sm text-on-surface focus:outline-none" aria-label="Filter topics by course">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
             <button id="upload-pdf-btn" class="flex-grow md:flex-grow-0 bg-primary text-on-primary font-body-sm text-body-sm py-xs px-md rounded-lg flex items-center justify-center gap-xs hover:opacity-90 transition-opacity shadow-sm">
               <span class="material-symbols-outlined">upload_file</span>
               Upload Materials
-            </button>
-            <button class="bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm py-xs px-sm rounded-lg flex items-center justify-center hover:bg-surface-container transition-colors">
-              <span class="material-symbols-outlined">filter_list</span>
             </button>
           </div>
         </header>
@@ -617,7 +621,20 @@
         breadcrumb.textContent = activeCourse.name;
       }
 
-      // 3. Render courses sidebar list
+      // 3. Course filter — selecting a course controls the topics shown below.
+      const courseFilter = document.getElementById('course-filter');
+      if (courseFilter) {
+        courseFilter.innerHTML = '';
+        courses.forEach((course, index) => {
+          const option = document.createElement('option');
+          option.value = index;
+          option.textContent = course.name;
+          option.selected = index === activeCourseIndex;
+          courseFilter.appendChild(option);
+        });
+      }
+
+      // 4. Render courses sidebar list
       const courseList = document.getElementById('course-selection-list');
       if (courseList) {
         courseList.innerHTML = '';
@@ -654,7 +671,7 @@
         });
       }
 
-      // 4. Render vertical topics list based on active tab
+      // 5. Render vertical topics list based on active tab
       const topicList = document.getElementById('topic-performance-list');
       if (topicList) {
         topicList.innerHTML = '';
@@ -788,6 +805,16 @@
       if (tabStrong) tabStrong.addEventListener('click', () => { AppState.activeTab = 'strong'; renderLibrary(); });
       if (tabWeak) tabWeak.addEventListener('click', () => { AppState.activeTab = 'weak'; renderLibrary(); });
 
+      // Course dropdown filter
+      const courseFilter = document.getElementById('course-filter');
+      if (courseFilter) {
+        courseFilter.addEventListener('change', event => {
+          AppState.activeCourseIndex = Number(event.target.value);
+          AppState.mobileView = 'topics';
+          renderLibrary();
+        });
+      }
+
       // Modal Open/Close handling
       const modal = document.getElementById('create-topic-modal');
       const createTopicCard = document.getElementById('create-topic-card');
@@ -839,6 +866,8 @@
             renderLibrary();
           }
         });
+      }
+
       // Create Course Modal Open/Close
       const courseModal = document.getElementById('create-course-modal');
       const addCourseBtn = document.getElementById('add-course-btn');

@@ -305,75 +305,51 @@
 
   <!-- Topic Detail Modal Overlay -->
   <div id="topic-modal-overlay" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
-    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl w-full max-w-lg p-lg relative mx-md shadow-2xl flex flex-col max-h-[85vh]">
-      <!-- Header -->
-      <div class="flex justify-between items-start mb-md">
-        <div>
-          <span class="font-label-caps text-label-caps text-primary bg-primary-container/20 px-sm py-xs rounded-full uppercase font-bold">Comprehension Profile</span>
-          <h2 id="modal-topic-title" class="font-h2 text-h2 text-on-surface mt-xs">Cellular Respiration</h2>
-        </div>
+    <div class="bg-surface-container-lowest w-full max-w-2xl mx-md rounded-xl border border-outline-variant shadow-lg flex flex-col max-h-[90vh] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-md py-sm border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+        <h2 id="modal-topic-title" class="font-h3 text-h3 text-on-surface">Cellular Respiration</h2>
         <button id="close-topic-modal" class="p-1 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors flex items-center justify-center">
-          <span class="material-symbols-outlined text-[24px]">close</span>
+          <span class="material-symbols-outlined">close</span>
         </button>
       </div>
 
-      <!-- Content Scrollable -->
-      <div class="flex-grow overflow-y-auto space-y-md pr-xs scrollable-container">
-        <!-- Score and status -->
-        <div class="bg-surface-container-low border border-outline-variant rounded-xl p-md flex items-center justify-between">
-          <div>
-            <span class="font-label-caps text-label-caps text-on-surface-variant">Overall Mastery</span>
-            <div id="modal-topic-score" class="font-h1 text-h1 font-bold text-primary mt-base">85%</div>
-          </div>
-          <div class="flex flex-col items-end">
-            <span class="font-label-caps text-label-caps text-on-surface-variant">Status</span>
-            <span class="inline-flex items-center gap-xs bg-primary/10 text-primary font-label-caps text-label-caps px-sm py-[4px] rounded-full mt-base">
-              <span class="material-symbols-outlined text-[14px]">check_circle</span> Advanced
-            </span>
-          </div>
-        </div>
-
-        <!-- Areas Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
-          <!-- Strong Areas -->
-          <div class="bg-primary-container/5 border border-primary/20 rounded-xl p-md">
-            <h4 class="font-body-md text-body-md font-bold text-primary mb-xs flex items-center gap-xs">
-              <span class="material-symbols-outlined text-[20px]">recommend</span> Strong Areas
-            </h4>
-            <div id="modal-strong-areas" class="flex flex-wrap gap-xs mt-sm">
-              <!-- Dynamically populated tags -->
-            </div>
-          </div>
-
-          <!-- Weak Areas -->
-          <div class="bg-error-container/5 border border-error/20 rounded-xl p-md">
-            <h4 class="font-body-md text-body-md font-bold text-error mb-xs flex items-center gap-xs">
-              <span class="material-symbols-outlined text-[20px]">warning</span> Weakness Matrix
-            </h4>
-            <div id="modal-weak-areas" class="flex flex-wrap gap-xs mt-sm">
-              <!-- Dynamically populated tags -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Detailed Breakdown -->
+      <!-- Modal Body -->
+      <div class="p-md overflow-y-auto space-y-md">
         <div>
-          <h4 class="font-body-md text-body-md font-bold text-on-surface mb-sm">Granular Concepts Comprehension</h4>
-          <div class="space-y-xs">
-            <div class="flex justify-between items-center py-xs border-b border-outline-variant font-body-sm text-body-sm text-on-surface-variant">
-              <span>Conceptual Depth</span>
-              <span class="font-bold text-on-surface">9.2 / 10</span>
+          <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Strong and Weak Areas</h3>
+          <div class="space-y-sm">
+            <div>
+              <span class="font-body-sm text-body-sm font-semibold text-error mb-xs block">Weak Areas</span>
+              <div id="modal-weak-areas" class="flex flex-wrap gap-xs"></div>
             </div>
-            <div class="flex justify-between items-center py-xs border-b border-outline-variant font-body-sm text-body-sm text-on-surface-variant">
-              <span>Retention Capacity</span>
-              <span class="font-bold text-on-surface">8.5 / 10</span>
-            </div>
-            <div class="flex justify-between items-center py-xs border-b border-outline-variant font-body-sm text-body-sm text-on-surface-variant">
-              <span>Logical Mapping</span>
-              <span class="font-bold text-on-surface">8.8 / 10</span>
+            <div>
+              <span class="font-body-sm text-body-sm font-semibold text-primary mb-xs block">Strong Areas</span>
+              <div id="modal-strong-areas" class="flex flex-wrap gap-xs"></div>
             </div>
           </div>
         </div>
+
+        <div>
+          <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Comprehension &amp; Retention Scores</h3>
+          <div class="border border-outline-variant rounded-xl overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">Test</th>
+                  <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">Type</th>
+                  <th class="p-sm font-label-caps text-label-caps text-on-surface-variant text-right">Score</th>
+                </tr>
+              </thead>
+              <tbody id="modal-score-rows" class="font-body-sm text-body-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-md border-t border-outline-variant flex justify-end bg-surface-container-lowest">
+        <button id="dismiss-topic-modal" class="px-md py-xs bg-primary text-on-primary rounded-full font-label-caps text-label-caps hover:opacity-90 transition-opacity">Dismiss</button>
       </div>
     </div>
   </div>
@@ -394,9 +370,23 @@
 
       <!-- Timeline Scrollable Content -->
       <div class="flex-grow overflow-y-auto space-y-md pr-xs scrollable-container">
-        <p class="font-body-sm text-body-sm text-on-surface-variant mb-md">
-          Complete daily timeline of input and output token consumption allocated to document conversions.
-        </p>
+        <div class="bg-surface-container-low border border-outline-variant rounded-xl p-md">
+          <p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Select a date range to view token activity.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <div class="flex flex-col gap-xs">
+              <label for="token-range-start" class="font-label-caps text-label-caps text-on-surface-variant">Start date</label>
+              <input id="token-range-start" type="date" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-xs font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="token-range-end" class="font-label-caps text-label-caps text-on-surface-variant">End date</label>
+              <input id="token-range-end" type="date" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-xs font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-sm mt-md">
+            <p id="token-date-range-message" class="font-body-sm text-body-sm text-error" aria-live="polite"></p>
+            <button id="apply-token-date-range" class="ml-auto px-md py-xs bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-opacity">Apply range</button>
+          </div>
+        </div>
 
         <!-- Timeline container -->
         <div id="timeline-container" class="relative pl-6 border-l-2 border-outline-variant space-y-md py-sm">
@@ -451,11 +441,8 @@
               <h2 class="font-h3 text-h3 text-on-background">Topic Performance</h2>
               <span class="material-symbols-outlined text-outline">tune</span>
             </div>
-            <div class="flex gap-sm mb-md overflow-x-auto pb-xs">
-              <button class="px-sm py-1.5 rounded-full bg-primary text-on-primary font-label-caps text-label-caps whitespace-nowrap">All Courses</button>
-              <button class="px-sm py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-caps text-label-caps whitespace-nowrap">BIO 101</button>
-              <button class="px-sm py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-caps text-label-caps whitespace-nowrap">CSC 403</button>
-              <button class="px-sm py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors font-label-caps text-label-caps whitespace-nowrap">CSC 213</button>
+            <div id="course-filter-tabs" class="flex gap-sm mb-md overflow-x-auto pb-xs">
+              <!-- Populated dynamically -->
             </div>
             <!-- Topic rows – rendered by renderAnalytics() -->
             <div id="topic-performance-rows" class="grid grid-cols-1 gap-md flex-1">
@@ -591,6 +578,8 @@
         },
       ],
 
+      activeCourseFilter: 'all',
+
       // -----------------------------------------------------------------------
       // tokenHistory — per-day token usage records
       // TODO: HOOK ENDPOINT HERE FOR SUPABASE/FIREBASE
@@ -598,12 +587,17 @@
       //   AppState.tokenHistory = data;
       // -----------------------------------------------------------------------
       tokenHistory: [
-        { date: 'Oct 25, 2024', input: 450,   output: 120, total: 570   },
-        { date: 'Oct 24, 2024', input: 3200,  output: 850, total: 4050  },
-        { date: 'Oct 23, 2024', input: 800,   output: 400, total: 1200  },
-        { date: 'Oct 22, 2024', input: 1200,  output: 320, total: 1520  },
-        { date: 'Oct 21, 2024', input: 2500,  output: 600, total: 3100  },
+        { date: 'Oct 25, 2024', dateValue: '2024-10-25', input: 450,  output: 120, total: 570  },
+        { date: 'Oct 24, 2024', dateValue: '2024-10-24', input: 3200, output: 850, total: 4050 },
+        { date: 'Oct 23, 2024', dateValue: '2024-10-23', input: 800,  output: 400, total: 1200 },
+        { date: 'Oct 22, 2024', dateValue: '2024-10-22', input: 1200, output: 320, total: 1520 },
+        { date: 'Oct 21, 2024', dateValue: '2024-10-21', input: 2500, output: 600, total: 3100 },
       ],
+
+      tokenDateRange: {
+        start: '2024-10-21',
+        end: '2024-10-25',
+      },
 
       // -----------------------------------------------------------------------
       // revisionTimeline — recent AI feedback entries
@@ -634,7 +628,7 @@
     // renderAnalytics() — populates all dynamic content from AppState
     // =========================================================================
     function renderAnalytics() {
-      const { userProfile, topicPerformance, tokenHistory, revisionTimeline } = AppState;
+      const { userProfile, topicPerformance, tokenHistory, revisionTimeline, activeCourseFilter, tokenDateRange } = AppState;
 
       // --- Header Token Badge ---
       // TODO: HOOK ENDPOINT HERE — replace AppState.userProfile.tokens with fetched data
@@ -643,14 +637,42 @@
         headerBadge.textContent = `${userProfile.tokens.remaining.toLocaleString()} Tokens Remaining`;
       }
 
-      // --- Topic Performance Rows ---
+      // --- Course Filters & Topic Performance Rows ---
       // TODO: HOOK ENDPOINT HERE — replace topicPerformance array with fetched course data
+      const courseFilterTabs = document.getElementById('course-filter-tabs');
+      if (courseFilterTabs) {
+        courseFilterTabs.innerHTML = '';
+        const courseFilters = ['all', ...new Set(topicPerformance.map(topic => topic.subject))];
+        courseFilters.forEach(filter => {
+          const isActive = filter === activeCourseFilter;
+          const button = document.createElement('button');
+          button.className = `px-sm py-1.5 rounded-full font-label-caps text-label-caps whitespace-nowrap transition-colors ${
+            isActive
+              ? 'bg-primary text-on-primary'
+              : 'bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container'
+          }`;
+          button.textContent = filter === 'all' ? 'All Courses' : filter;
+          button.addEventListener('click', () => {
+            AppState.activeCourseFilter = filter;
+            renderAnalytics();
+          });
+          courseFilterTabs.appendChild(button);
+        });
+      }
+
       const topicRows = document.getElementById('topic-performance-rows');
       if (topicRows) {
         const inner = document.createElement('div');
         inner.className = 'flex flex-col gap-sm';
+        const visibleTopics = activeCourseFilter === 'all'
+          ? topicPerformance
+          : topicPerformance.filter(topic => topic.subject === activeCourseFilter);
 
-        topicPerformance.forEach(topic => {
+        if (visibleTopics.length === 0) {
+          inner.innerHTML = '<p class="py-md text-center font-body-sm text-on-surface-variant">No topics available for this course.</p>';
+        }
+
+        visibleTopics.forEach(topic => {
           const row = document.createElement('div');
           row.className = 'flex items-center justify-between p-sm rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary cursor-pointer transition-colors duration-200';
           row.innerHTML = `
@@ -661,17 +683,33 @@
           row.addEventListener('click', () => {
             const modal = document.getElementById('topic-modal-overlay');
             document.getElementById('modal-topic-title').textContent = topic.course;
-            document.getElementById('modal-topic-score').textContent = `${topic.score}%`;
             
             const strongCont = document.getElementById('modal-strong-areas');
             strongCont.innerHTML = topic.strongAreas.length > 0
-              ? topic.strongAreas.map(a => `<span class="px-sm py-[4px] rounded-full bg-primary/10 text-primary font-label-caps text-label-caps font-bold">${a}</span>`).join('')
+              ? topic.strongAreas.map(a => `<span class="px-sm py-1 rounded-full bg-primary-container text-on-primary-container font-body-sm text-[12px]">${a}</span>`).join('')
               : '<span class="font-body-sm text-body-sm text-on-surface-variant">None recorded</span>';
             
             const weakCont = document.getElementById('modal-weak-areas');
             weakCont.innerHTML = topic.weakAreas.length > 0
-              ? topic.weakAreas.map(a => `<span class="px-sm py-[4px] rounded-full bg-error/10 text-error font-label-caps text-label-caps font-bold">${a}</span>`).join('')
+              ? topic.weakAreas.map(a => `<span class="px-sm py-1 rounded-full bg-error-container text-on-error-container font-body-sm text-[12px]">${a}</span>`).join('')
               : '<span class="font-body-sm text-body-sm text-on-surface-variant">None recorded</span>';
+
+            const scoreRows = document.getElementById('modal-score-rows');
+            const assessments = topic.assessments || [
+              { test: 'Comprehension', type: 'Pre', score: '5/10', emphasis: false },
+              { test: 'Comprehension', type: 'Post', score: '7/10', emphasis: false },
+              { test: 'Retention', type: '1', score: '7/10', emphasis: true },
+              { test: 'Retention', type: '2', score: '10.0', emphasis: true },
+              { test: 'Retention', type: '3', score: '7.0', emphasis: true },
+              { test: 'Retention', type: '4', score: '10.0', emphasis: true },
+              { test: 'Retention', type: '5', score: '8.5', emphasis: true },
+            ];
+            scoreRows.innerHTML = assessments.map((assessment, index) => `
+              <tr class="${index < assessments.length - 1 ? 'border-b border-outline-variant ' : ''}${assessment.emphasis ? 'bg-surface-container-low/50' : 'bg-surface-container-lowest'}">
+                <td class="p-sm text-on-surface">${assessment.test}</td>
+                <td class="p-sm text-on-surface-variant">${assessment.type}</td>
+                <td class="p-sm text-right font-semibold${assessment.emphasis ? ' text-primary' : ''}">${assessment.score}</td>
+              </tr>`).join('');
             
             modal.classList.remove('hidden');
             setTimeout(() => {
@@ -714,10 +752,24 @@
       }
 
       // --- Timeline expenditure for Token History ---
+      const startDateInput = document.getElementById('token-range-start');
+      const endDateInput = document.getElementById('token-range-end');
+      if (startDateInput) startDateInput.value = tokenDateRange.start;
+      if (endDateInput) endDateInput.value = tokenDateRange.end;
+
       const timelineCont = document.getElementById('timeline-container');
       if (timelineCont) {
         timelineCont.innerHTML = '';
-        tokenHistory.forEach(entry => {
+        const filteredTokenHistory = tokenHistory.filter(entry =>
+          entry.dateValue >= tokenDateRange.start && entry.dateValue <= tokenDateRange.end
+        );
+        if (filteredTokenHistory.length === 0) {
+          timelineCont.classList.remove('border-l-2', 'pl-6');
+          timelineCont.innerHTML = '<p class="py-md text-center font-body-sm text-on-surface-variant">No token activity found in this date range.</p>';
+        } else {
+          timelineCont.classList.add('border-l-2', 'pl-6');
+        }
+        filteredTokenHistory.forEach(entry => {
           const item = document.createElement('div');
           item.className = 'relative';
           item.innerHTML = `
@@ -763,20 +815,27 @@
       // Topic Modal Close
       const topicModal = document.getElementById('topic-modal-overlay');
       const closeTopicBtn = document.getElementById('close-topic-modal');
-      if (closeTopicBtn && topicModal) {
-        closeTopicBtn.addEventListener('click', () => {
+      const dismissTopicBtn = document.getElementById('dismiss-topic-modal');
+      function closeTopicModal() {
+        if (topicModal) {
           topicModal.classList.add('opacity-0');
           setTimeout(() => {
             topicModal.classList.add('hidden');
           }, 300);
-        });
       }
+      }
+      if (closeTopicBtn) closeTopicBtn.addEventListener('click', closeTopicModal);
+      if (dismissTopicBtn) dismissTopicBtn.addEventListener('click', closeTopicModal);
 
       // Token History Modal Toggle & Close
       const tokenModal = document.getElementById('token-modal-overlay');
       const viewAllTokensBtn = document.getElementById('view-all-tokens');
       const tokenBadgeContainer = document.getElementById('header-token-badge-container');
       const closeTokenBtn = document.getElementById('close-token-modal');
+      const applyTokenDateRangeBtn = document.getElementById('apply-token-date-range');
+      const tokenRangeStart = document.getElementById('token-range-start');
+      const tokenRangeEnd = document.getElementById('token-range-end');
+      const tokenDateRangeMessage = document.getElementById('token-date-range-message');
 
       function openTokenModal() {
         if (tokenModal) {
@@ -799,6 +858,23 @@
       if (viewAllTokensBtn) viewAllTokensBtn.addEventListener('click', openTokenModal);
       if (tokenBadgeContainer) tokenBadgeContainer.addEventListener('click', openTokenModal);
       if (closeTokenBtn) closeTokenBtn.addEventListener('click', closeTokenModal);
+      if (applyTokenDateRangeBtn) {
+        applyTokenDateRangeBtn.addEventListener('click', () => {
+          const start = tokenRangeStart.value;
+          const end = tokenRangeEnd.value;
+          if (!start || !end) {
+            tokenDateRangeMessage.textContent = 'Select both a start and end date.';
+            return;
+          }
+          if (start > end) {
+            tokenDateRangeMessage.textContent = 'The start date must be on or before the end date.';
+            return;
+          }
+          tokenDateRangeMessage.textContent = '';
+          AppState.tokenDateRange = { start, end };
+          renderAnalytics();
+        });
+      }
 
       // Desktop Sidebar Toggle
       const sidebarToggle  = document.getElementById('sidebar-toggle');
